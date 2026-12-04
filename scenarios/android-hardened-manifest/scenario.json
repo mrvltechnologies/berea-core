@@ -1,0 +1,26 @@
+{
+  "schema": "berea-community.scenario.v1",
+  "name": "android-hardened-manifest",
+  "description": "Negative control: the same manifest with debugging, backup and cleartext disabled and the service not exported.",
+  "target": "project",
+  "require_analyzers": [
+    "android-manifest"
+  ],
+  "expect_absent": [
+    {
+      "rule_id": "AND-MAN-001"
+    },
+    {
+      "rule_id": "AND-MAN-002"
+    },
+    {
+      "rule_id": "AND-MAN-003"
+    },
+    {
+      "rule_id": "AND-MAN-004"
+    },
+    {
+      "rule_id": "AND-MAN-005"
+    }
+  ]
+}

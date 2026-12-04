@@ -1,0 +1,29 @@
+{
+  "schema": "berea-community.scenario.v1",
+  "name": "postgres-hardened",
+  "description": "Negative control: the same schema with owner-scoped policies, a pinned search_path, revoked EXECUTE and row level security on every table.",
+  "target": "project",
+  "require_analyzers": [
+    "postgres-policy"
+  ],
+  "expect_absent": [
+    {
+      "rule_id": "PG-RLS-003"
+    },
+    {
+      "rule_id": "PG-RLS-004"
+    },
+    {
+      "rule_id": "PG-FN-001"
+    },
+    {
+      "rule_id": "PG-FN-002"
+    },
+    {
+      "rule_id": "PG-RLS-001"
+    },
+    {
+      "rule_id": "PG-GRANT-001"
+    }
+  ]
+}

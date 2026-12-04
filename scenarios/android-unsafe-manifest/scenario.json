@@ -1,0 +1,31 @@
+{
+  "schema": "berea-community.scenario.v1",
+  "name": "android-unsafe-manifest",
+  "description": "Positive control: a source manifest that is debuggable, allows backup and cleartext traffic, and exports a service without a permission.",
+  "target": "project",
+  "require_analyzers": [
+    "android-manifest"
+  ],
+  "expect_present": [
+    {
+      "rule_id": "AND-MAN-001",
+      "confidence": "strong"
+    },
+    {
+      "rule_id": "AND-MAN-002"
+    },
+    {
+      "rule_id": "AND-MAN-003"
+    },
+    {
+      "rule_id": "AND-MAN-004",
+      "subject": ".SyncService"
+    }
+  ],
+  "expect_absent": [
+    {
+      "rule_id": "AND-MAN-004",
+      "subject": ".MainActivity"
+    }
+  ]
+}

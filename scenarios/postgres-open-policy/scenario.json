@@ -1,0 +1,29 @@
+{
+  "schema": "berea-community.scenario.v1",
+  "name": "postgres-open-policy",
+  "description": "Positive control: SQL migrations that declare an always-true insert policy, an unpinned SECURITY DEFINER function and a table without row level security.",
+  "target": "project",
+  "require_analyzers": [
+    "postgres-policy"
+  ],
+  "expect_present": [
+    {
+      "rule_id": "PG-RLS-003",
+      "source_path": "db/migrations/001_notes.sql",
+      "subject": "public.notes:notes_insert_any"
+    },
+    {
+      "rule_id": "PG-FN-001",
+      "source_path": "db/migrations/001_notes.sql",
+      "subject": "public.purge_notes"
+    },
+    {
+      "rule_id": "PG-FN-002",
+      "subject": "public.purge_notes"
+    },
+    {
+      "rule_id": "PG-RLS-001",
+      "subject": "public.audit_log"
+    }
+  ]
+}
