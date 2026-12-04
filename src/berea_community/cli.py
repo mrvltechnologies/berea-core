@@ -70,8 +70,8 @@ def _exit_for(report: dict[str, Any], fail_on: str) -> int:
 
 def _add_scan_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--analyzers", help="comma-separated analyzer names to run (default: all enabled)")
-    parser.add_argument("--external-tools", action="store_true", help="also run third-party analyzers found on PATH")
-    parser.add_argument("--allow-network", action="store_true", help="with --external-tools, allow dependency audits that contact public advisory databases")
+    parser.add_argument("--external-tools", action="store_true", help="also run third-party analyzers found on PATH (not sandboxed; see SECURITY.md)")
+    parser.add_argument("--allow-network", action="store_true", help="with --external-tools, also run the dependency audits that contact public advisory databases (this selects analyzers; it does not isolate other tools from the network)")
     parser.add_argument("--tool-timeout", type=int, default=300, metavar="SECONDS", help="maximum run time per third-party tool (default 300)")
 
 

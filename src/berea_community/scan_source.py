@@ -120,8 +120,19 @@ def working_tree_state(root: str | Path) -> dict[str, Any]:
 
 
 @contextmanager
-def scan_source(root: str | Path, commit: str | None = None, *, max_file_bytes: int = 20_000_000) -> Iterator[tuple[Path, dict[str, Any]]]:
-    """Yield ``(directory_to_scan, source_record)``."""
+def scan_source(
+    root: str | Path,
+    commit: str | None = None,
+    *,
+    max_file_bytes: int = 20_000_000,
+    max_files: int | None = None,
+    max_total_bytes: int | None = None,
+) -> Iterator[tuple[Path, dict[str, Any]]]:
+    """Yield ``(directory_to_scan, source_record)``.
+
+    ``max_files`` and ``max_total_bytes`` bound the pinned commit as a whole and
+    are checked from the tree listing before any file is written.
+    """
     root_path = Path(root).resolve()
     if commit is None:
         yield root_path, working_tree_state(root_path)
@@ -132,6 +143,7 @@ def scan_source(root: str | Path, commit: str | None = None, *, max_file_bytes: 
     listing = _git(root_path, "ls-tree", "-r", "-z", "-l", "--full-tree", sha)
     skipped: list[dict[str, Any]] = []
     blobs: list[tuple[str, str]] = []
+    total_bytes = 0
     for record in listing.split(b"\0"):
         if not record:
             continue
@@ -155,6 +167,11 @@ def scan_source(root: str | Path, commit: str | None = None, *, max_file_bytes: 
             skipped.append({"path": path, "reason": f"larger than {max_file_bytes} bytes"})
         else:
             blobs.append((oid, path))
+            total_bytes += int(size)
+            if max_files is not None and len(blobs) > max_files:
+                raise ScanSourceError(f"commit has more than {max_files} files; narrow the scan")
+            if max_total_bytes is not None and total_bytes > max_total_bytes:
+                raise ScanSourceError(f"commit exceeds {max_total_bytes} bytes; narrow the scan")
 
     with tempfile.TemporaryDirectory(prefix="berea-pinned-source-") as tmp:
         target = Path(tmp)

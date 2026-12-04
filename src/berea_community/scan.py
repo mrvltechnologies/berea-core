@@ -15,8 +15,9 @@ Built-in analyzers are pure Python and always run. Third-party command-line
 analyzers run only when the caller opts in, and only those present on ``PATH``;
 a missing tool is reported as ``unavailable``, never as a clean result. The two
 dependency-advisory audits contact public advisory databases and therefore
-require a separate network opt-in. Third-party tools are separate programs that
-Berea does not sandbox.
+require a separate opt-in (``--allow-network``). That flag selects analyzers;
+it is not network isolation. Third-party tools are separate programs that Berea
+does not sandbox and whose own network use it cannot prevent.
 
 In working-tree mode no program at all is started unless third-party tools are
 enabled; pinned-commit mode starts ``git`` with hardened options.
@@ -182,7 +183,7 @@ def materialise(
     root_path = root_path.resolve()
     if commit is not None:
         try:
-            with scan_source(root_path, commit, max_file_bytes=max_file_bytes) as (directory, record):
+            with scan_source(root_path, commit, max_file_bytes=max_file_bytes, max_files=max_files, max_total_bytes=max_total_bytes) as (directory, record):
                 yield directory, record
         except ScanSourceError as exc:
             raise ScanError(str(exc)) from exc

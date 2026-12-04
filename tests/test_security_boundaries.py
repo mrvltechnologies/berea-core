@@ -329,3 +329,27 @@ def test_pinned_commit_ignores_replace_refs_and_detects_tampered_blobs(tmp_path)
     target.write_bytes((repo / ".git" / "objects" / other[:2] / other[2:]).read_bytes())
     with pytest.raises(ScanError, match="does not match its object ID"):
         run_scan(repo, commit=good)
+
+
+def test_pinned_commit_enforces_aggregate_limits(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    for i in range(3):
+        write(repo, f"f{i}.sql", f"select {i};\n")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-qm", "init")
+    with materialise(repo, commit="HEAD", max_files=3, max_total_bytes=30) as (_, record):
+        assert record["files_materialized"] == 3
+    with pytest.raises(ScanError, match="more than 2 files"):
+        with materialise(repo, commit="HEAD", max_files=2):
+            pass
+    with pytest.raises(ScanError, match="exceeds 20 bytes"):
+        with materialise(repo, commit="HEAD", max_total_bytes=20):
+            pass
+
+
+def test_report_states_third_party_tools_are_not_sandboxed(tmp_path):
+    write(tmp_path, "a.sql", "select 1;\n")
+    limitations = " ".join(run_scan(tmp_path)["limitations"])
+    assert "does not sandbox" in limitations
