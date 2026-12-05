@@ -6,7 +6,7 @@ Please report vulnerabilities privately through GitHub's private vulnerability r
 
 ## Supported versions
 
-Berea Core is a pre-release alpha. Only the latest commit on `main` receives fixes. There is no tagged release yet.
+Berea Core is a pre-release alpha. Only the latest commit on `main` receives fixes. Alpha releases do not establish a long-term support guarantee; see the release page for publication status.
 
 ## Security model
 

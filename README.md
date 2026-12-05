@@ -4,7 +4,7 @@
 
 Berea Core is the open-source community edition of the Berea verification engine from MRVL Technologies. It scans a source repository on your own machine with deterministic analyzers and writes an evidence report. The report records what was read, which analyzers ran, which could not run and why, and every observation with its location and confidence.
 
-> **Status: pre-release alpha (`0.1.0a1`).** There is no tagged release, and nothing is published to PyPI. Interfaces, rule identifiers and the report format may change.
+> **Status: pre-release alpha (`0.1.0a1`).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
@@ -36,6 +36,8 @@ Review the source, run the four synthetic controls and inspect the resulting rep
 Every finding carries `security_conclusion: "not-established"`. A finding is an observation to verify, not proof of a vulnerability. No finding means only that these rules did not match.
 
 ## Install (tested)
+
+Once the first alpha is published on PyPI, its exact distribution is `berea-community==0.1.0a1`. Until publication is confirmed, use the source-install instructions below.
 
 Tested on macOS 26 (x86_64) with CPython 3.13 and Git 2.50. The package requires Python 3.11 or newer and has no runtime dependencies. The first [Ubuntu/Python 3.13 public CI run](https://github.com/mrvltechnologies/berea-core/actions/runs/47451633770) passed 45 tests and all four synthetic scenario contracts. Broader platform support and other Python versions remain unverified.
 

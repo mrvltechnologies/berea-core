@@ -31,6 +31,9 @@ test = ["pytest>=8"]
 [project.urls]
 Source = "https://github.com/mrvltechnologies/berea-core"
 Issues = "https://github.com/mrvltechnologies/berea-core/issues"
+Homepage = "https://mrvltechnologies.com/apps/berea/"
+Documentation = "https://github.com/mrvltechnologies/berea-core#readme"
+Security = "https://github.com/mrvltechnologies/berea-core/security"
 
 [project.scripts]
 berea-community = "berea_community.cli:main"
