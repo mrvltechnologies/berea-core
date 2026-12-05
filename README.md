@@ -8,6 +8,12 @@ Berea Core is the open-source community edition of the Berea verification engine
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
+## Verify Berea yourself
+
+[Trust and transparency](docs/TRUST.md) · [Data flow and privacy](docs/PRIVACY.md) · [The Berea Challenge](examples/CHALLENGE.md) · [Public verification runs](https://github.com/mrvltechnologies/berea-core/actions)
+
+Review the source, run the four synthetic controls and inspect the resulting reports before scanning private code. Public test logs are not an independent audit. See the trust page for current assurance status.
+
 ## What it does today
 
 - **Built-in analyzers** (pure Python, always run):
