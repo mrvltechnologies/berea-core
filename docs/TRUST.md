@@ -31,8 +31,20 @@ On 5 December 2026 the [first public verification run](https://github.com/mrvlte
 
 Official [Berea Trust Centre](https://mrvltechnologies.com/apps/berea/trust/).
 
+## Signed alpha publication
+
+On 5 December 2026 the [signed release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47465732232) completed successfully for source commit `b4f0152a2e135b8c81362bc0fb4535155f82dfc9`.
+
+- [GitHub prerelease v0.1.0a1](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a1): wheel, source archive and SHA-256 checksums.
+- [Official PyPI distribution](https://pypi.org/project/berea-community/0.1.0a1/): both distributions uploaded using Trusted Publishing. The release job confirmed the published digests match the tested artifacts and both PyPI provenance records exist.
+- [GitHub build attestation](https://github.com/mrvltechnologies/berea-core/attestations/76699552).
+- The annotated tag was signed and verified by Sigstore against the exact release workflow identity. This is a workflow signature, not a personal signature.
+- Both installed distributions passed 45 tests each, and all four synthetic controls passed with the installed wheel.
+
+See [release verification instructions](RELEASING.md). Signatures and attestations establish provenance, not security certification.
+
 ## Assurance status
 
-This is a pre-release alpha (0.1.0a1). Source is public; there is no tagged release or official PyPI package at the time of this review. The initial documented tested environment is macOS 26 x86_64 with Python 3.13; the first Ubuntu/Python 3.13 CI run is recorded above. Other environments require separate verification. AI assisted development; the default engine is deterministic, not an LLM. No independent human audit, security certification, signed release or package provenance attestation has been completed. We will distinguish proposed, reported and independently reproduced evidence. No guarantee of vulnerability detection or safe execution on arbitrary hostile inputs.
+This is a pre-release alpha (0.1.0a1). Source, the signed alpha release and the official PyPI package are public. The initial documented tested environment is macOS 26 x86_64 with Python 3.13; the first Ubuntu/Python 3.13 CI run is recorded above. Other environments require separate verification. AI assisted development; the default engine is deterministic, not an LLM. No independent human audit or security certification is claimed. We will distinguish proposed, reported and independently reproduced evidence. No guarantee of vulnerability detection or safe execution on arbitrary hostile inputs.
 
 See [known limitations](../README.md#limitations), [contribution guide](../CONTRIBUTING.md) and [license](../LICENSE).

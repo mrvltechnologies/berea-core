@@ -37,7 +37,15 @@ Every finding carries `security_conclusion: "not-established"`. A finding is an 
 
 ## Install (tested)
 
-Once the first alpha is published on PyPI, its exact distribution is `berea-community==0.1.0a1`. Until publication is confirmed, use the source-install instructions below.
+The first signed alpha is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a1/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a1).
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install berea-community==0.1.0a1
+.venv/bin/berea-community --version
+```
+
+Inspect the [signed tag, digests and attestations](docs/RELEASING.md). To inspect the source or run the synthetic scenarios, use the checkout installation below.
 
 Tested on macOS 26 (x86_64) with CPython 3.13 and Git 2.50. The package requires Python 3.11 or newer and has no runtime dependencies. The first [Ubuntu/Python 3.13 public CI run](https://github.com/mrvltechnologies/berea-core/actions/runs/47451633770) passed 45 tests and all four synthetic scenario contracts. Broader platform support and other Python versions remain unverified.
 
