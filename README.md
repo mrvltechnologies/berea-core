@@ -10,7 +10,7 @@ Berea Core needs no account, licence key, MRVL service or network connection. It
 
 ## Verify Berea yourself
 
-[Trust and transparency](docs/TRUST.md) · [Data flow and privacy](docs/PRIVACY.md) · [The Berea Challenge](examples/CHALLENGE.md) · [Public verification runs](https://github.com/mrvltechnologies/berea-core/actions)
+[Website Trust Centre](https://mrvltechnologies.com/apps/berea/trust/) · [Trust and transparency](docs/TRUST.md) · [Data flow and privacy](docs/PRIVACY.md) · [The Berea Challenge](examples/CHALLENGE.md) · [Public verification runs](https://github.com/mrvltechnologies/berea-core/actions)
 
 Review the source, run the four synthetic controls and inspect the resulting reports before scanning private code. Public test logs are not an independent audit. See the trust page for current assurance status.
 
@@ -37,7 +37,7 @@ Every finding carries `security_conclusion: "not-established"`. A finding is an 
 
 ## Install (tested)
 
-Tested on macOS 26 (x86_64) with CPython 3.13 and Git 2.50. The package requires Python 3.11 or newer and has no runtime dependencies. Other platforms and Python versions are expected to work but have not been tested yet.
+Tested on macOS 26 (x86_64) with CPython 3.13 and Git 2.50. The package requires Python 3.11 or newer and has no runtime dependencies. The first [Ubuntu/Python 3.13 public CI run](https://github.com/mrvltechnologies/berea-core/actions/runs/47451633770) passed 45 tests and all four synthetic scenario contracts. Broader platform support and other Python versions remain unverified.
 
 ```sh
 git clone https://github.com/mrvltechnologies/berea-core.git
