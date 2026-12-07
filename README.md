@@ -4,7 +4,7 @@
 
 Berea Core is the open-source community edition of the Berea verification engine from MRVL Technologies. It scans a source repository on your own machine with deterministic analyzers and writes an evidence report. The report records what was read, which analyzers ran, which could not run and why, and every observation with its location and confidence.
 
-> **Status: pre-release alpha (`0.1.0a2` source version).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
+> **Status: pre-release alpha (`0.1.0a2`).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
@@ -37,11 +37,11 @@ Every finding carries `security_conclusion: "not-established"`. A finding is an 
 
 ## Question-driven evidence discovery (alpha)
 
-Version `0.1.0a2` adds a local `investigate` command for locating candidate source regions against a question. It reports bounded coverage and unresolved facets, not confirmed answers or defects. See [investigation guide](docs/INVESTIGATE.md) and [community parity policy](docs/PARITY.md). This feature is not included in `0.1.0a1`. Check the release page for `0.1.0a2` publication status.
+Version `0.1.0a2` adds a local `investigate` command for locating candidate source regions against a question. It reports bounded coverage and unresolved facets, not confirmed answers or defects. See [investigation guide](docs/INVESTIGATE.md) and [community parity policy](docs/PARITY.md). This feature is not included in `0.1.0a1`. Available in the signed `0.1.0a2` alpha.
 
 ## Install (tested)
 
-Check [PyPI](https://pypi.org/project/berea-community/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases) for the signed alpha packages. Once `0.1.0a2` is published, install it as follows; the previous `0.1.0a1` remains available.
+The second signed alpha is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a2/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a2). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.
 
 ```sh
 python3 -m venv .venv
