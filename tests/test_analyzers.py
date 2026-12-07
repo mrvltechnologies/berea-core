@@ -79,3 +79,13 @@ def test_postgres_drop_policy_clears_finding(tmp_path):
     write(tmp_path, "db/002.sql", "drop policy open on public.t;\n"
           "create policy own on public.t for select to authenticated using (id > 0);\n")
     assert "PG-RLS-003" not in _rules(review_postgres_policies(tmp_path))
+
+
+def test_auto_selects_only_applicable_analyzers(tmp_path, no_network):
+    from berea_community.scan import run_scan
+    (tmp_path / "a.swift").write_text("let x = 1\n", encoding="utf-8")
+    report = run_scan(tmp_path, analyzers=["auto"])
+    status = {a["name"]: a["status"] for a in report["analyzers"]}
+    assert status["swift-source"] != "not-selected"
+    assert status["postgres-policy"] == "not-selected"
+    assert no_network == []

@@ -1,6 +1,6 @@
 # Release verification
 
-The public distribution is `berea-community`. The current release workflow is scoped to version 0.1.0a2 on the public repository's main branch. It builds and checks both distributions, tests installations, runs the four synthetic controls, generates GitHub build provenance, signs the annotated Git tag with Sigstore, then uses PyPI Trusted Publishing with attestations. Publishing privileges are separated from build and test execution. A GitHub prerelease is created only after PyPI file digests and provenance records are present.
+The public distribution is `berea-community`. The current release workflow is scoped to version 0.1.0a3 on the public repository's main branch. It builds and checks both distributions, tests installations, runs the four synthetic controls, generates GitHub build provenance, signs the annotated Git tag with Sigstore, then uses PyPI Trusted Publishing with attestations. Publishing privileges are separated from build and test execution. A GitHub prerelease is created only after PyPI file digests and provenance records are present.
 
 Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [PyPI project](https://pypi.org/project/berea-community/) for actual publication state. Do not infer a completed release merely from this workflow.
 

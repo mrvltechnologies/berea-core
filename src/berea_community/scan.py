@@ -91,6 +91,33 @@ GLOBAL_LIMITATIONS = [
 ]
 
 
+# Which file shapes make an analyzer worth running. Used only by ``--analyzers auto``; explicit and default selection are unchanged.
+APPLICABILITY: dict[str, tuple[str, ...]] = {
+    "postgres-policy": (".sql",), "swift-source": (".swift",), "android-manifest": ("androidmanifest.xml",),
+    "ios-config": (".plist", ".entitlements"), "next-headers": ("next.config.js", "next.config.mjs", "next.config.ts", "vercel.json"),
+    "shellcheck": (".sh", ".bash"), "yamllint": (".yml", ".yaml"), "ruff": (".py",), "pyright": (".py",),
+    "actionlint": (".github/workflows/",), "pip-audit": ("requirements.txt", "pyproject.toml", "poetry.lock"),
+    "npm-audit": ("package-lock.json", "package.json"),
+}
+
+
+def applicable_analyzers(snapshot: Path) -> list[str]:
+    """Names of analyzers whose file shapes occur in ``snapshot`` (links and hidden directories other than .github are not followed)."""
+    seen: set[str] = set()
+    for directory, dirs, names in os.walk(snapshot, followlinks=False):
+        dirs[:] = [d for d in dirs if not (Path(directory) / d).is_symlink() and (not d.startswith(".") or d == ".github")
+                   and d not in {"node_modules", "vendor", "dist", "build"}]
+        rel_dir = Path(directory).relative_to(snapshot).as_posix()
+        for name in names:
+            seen.add(name.lower())
+            seen.add(Path(name.lower()).suffix)
+            if rel_dir.startswith(".github/workflows"):
+                seen.add(".github/workflows/")
+        if len(seen) > 5000:
+            break
+    return [n for n, shapes in APPLICABILITY.items() if n in ANALYZERS and any(x in seen for x in shapes)]
+
+
 def analyzer_catalogue() -> list[dict[str, Any]]:
     """Describe every analyzer and whether it could run on this machine."""
     rows = []
@@ -263,7 +290,8 @@ def run_scan(
     tool_timeout_seconds: int = 300,
 ) -> dict[str, Any]:
     """Scan ``root`` and return a report dictionary (see ``REPORT_SCHEMA``)."""
-    if analyzers is not None:
+    auto = analyzers == ["auto"]
+    if analyzers is not None and not auto:
         unknown = sorted(set(analyzers) - set(ANALYZERS))
         if unknown:
             raise ScanError(f"unknown analyzer(s): {', '.join(unknown)}")
@@ -274,6 +302,8 @@ def run_scan(
     findings: list[dict[str, Any]] = []
     with materialise(root, commit=commit) as (snapshot, source), tempfile.TemporaryDirectory(prefix="berea-community-tools-") as tool_home:
         runner = _tool_runner(Path(tool_home), tool_timeout_seconds)
+        if auto:
+            analyzers = applicable_analyzers(snapshot)
         try:
             inventory = _inventory(snapshot)
         except (MemoryError, RecursionError, ValueError, OSError) as exc:

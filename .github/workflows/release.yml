@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
 permissions: {}
 concurrency:
-  group: berea-community-0.1.0a2-release
+  group: berea-community-0.1.0a3-release
   cancel-in-progress: false
 env:
-  TAG: v0.1.0a2
-  VERSION: 0.1.0a2
+  TAG: v0.1.0a3
+  VERSION: 0.1.0a3
 jobs:
   build:
     if: github.repository == 'mrvltechnologies/berea-core' && github.ref == 'refs/heads/main'
@@ -50,16 +50,16 @@ jobs:
           from pathlib import Path, PurePosixPath
           import tarfile, zipfile
           files = sorted(Path("dist").iterdir())
-          assert [p.name for p in files] == ["berea_community-0.1.0a2-py3-none-any.whl", "berea_community-0.1.0a2.tar.gz"], files
+          assert [p.name for p in files] == ["berea_community-0.1.0a3-py3-none-any.whl", "berea_community-0.1.0a3.tar.gz"], files
           with zipfile.ZipFile(files[0]) as z:
               for name in z.namelist():
                   parts = PurePosixPath(name).parts
-                  assert parts[0] in {"berea_community", "berea_community-0.1.0a2.dist-info"}, name
+                  assert parts[0] in {"berea_community", "berea_community-0.1.0a3.dist-info"}, name
                   assert ".." not in parts and not name.startswith("/"), name
           with tarfile.open(files[1]) as t:
               for member in t.getmembers():
                   parts = PurePosixPath(member.name).parts
-                  assert parts[0] == "berea_community-0.1.0a2", member.name
+                  assert parts[0] == "berea_community-0.1.0a3", member.name
                   assert ".." not in parts and not member.name.startswith("/"), member.name
                   assert member.isfile() or member.isdir(), member.name
                   if len(parts) > 1:
@@ -155,7 +155,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: pypi
-      url: https://pypi.org/project/berea-community/0.1.0a2/
+      url: https://pypi.org/project/berea-community/0.1.0a3/
     permissions:
       contents: read
       id-token: write
@@ -188,13 +188,13 @@ jobs:
           root = pathlib.Path("release-assets/dist")
           for attempt in range(10):
               try:
-                  with urllib.request.urlopen("https://pypi.org/pypi/berea-community/0.1.0a2/json", timeout=10) as response:
+                  with urllib.request.urlopen("https://pypi.org/pypi/berea-community/0.1.0a3/json", timeout=10) as response:
                       data = json.load(response)
                   urls = {r["filename"]: r for r in data["urls"]}
                   assert set(urls) == {p.name for p in root.iterdir()}
                   for p in root.iterdir():
                       assert hashlib.sha256(p.read_bytes()).hexdigest() == urls[p.name]["digests"]["sha256"]
-                      with urllib.request.urlopen(f"https://pypi.org/integrity/berea-community/0.1.0a2/{p.name}/provenance", timeout=10) as response:
+                      with urllib.request.urlopen(f"https://pypi.org/integrity/berea-community/0.1.0a3/{p.name}/provenance", timeout=10) as response:
                           provenance = json.load(response)
                       assert provenance.get("attestation_bundles"), p.name
                   print("PyPI wheel and sdist digests match; both provenance records are available.")
@@ -213,12 +213,12 @@ jobs:
           cat > "$RUNNER_TEMP/notes.md" <<EOF
           **Evidence over assumptions.** Second public alpha, Apache-2.0. Adds local question-driven candidate evidence discovery, bounded coverage and community parity policy. Candidates are not confirmed findings.
           
-          Install: pip install berea-community==0.1.0a2
+          Install: pip install berea-community==0.1.0a3
           
           Source: $GITHUB_SHA. The wheel and source distribution passed the test suite; all four synthetic scenario contracts passed with the installed wheel. The same files were published via PyPI Trusted Publishing with signed attestations. The Git tag is Sigstore-signed by the MRVL release workflow, not a personal signing key.
           
-          [PyPI distribution](https://pypi.org/project/berea-community/0.1.0a2/) · [Verification instructions](https://github.com/mrvltechnologies/berea-core/blob/$GITHUB_SHA/docs/RELEASING.md) · [Trust Centre](https://mrvltechnologies.com/apps/berea/trust/)
+          [PyPI distribution](https://pypi.org/project/berea-community/0.1.0a3/) · [Verification instructions](https://github.com/mrvltechnologies/berea-core/blob/$GITHUB_SHA/docs/RELEASING.md) · [Trust Centre](https://mrvltechnologies.com/apps/berea/trust/)
           
           Alpha limitations: static analysis only; optional external tools are not sandboxed; findings are observations, not security certification.
           EOF
-          gh release create "$TAG" release-assets/dist/* release-assets/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Berea Core 0.1.0a2 — public alpha" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" release-assets/dist/* release-assets/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --title "Berea Core 0.1.0a3 — public alpha" --notes-file "$RUNNER_TEMP/notes.md"
