@@ -4,7 +4,7 @@
 
 Berea Core is the open-source community edition of the Berea verification engine from MRVL Technologies. It scans a source repository on your own machine with deterministic analyzers and writes an evidence report. The report records what was read, which analyzers ran, which could not run and why, and every observation with its location and confidence.
 
-> **Status: pre-release alpha (`0.1.0a2`).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
+> **Status: pre-release alpha (`0.1.0a3`).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
@@ -39,15 +39,15 @@ Every finding carries `security_conclusion: "not-established"`. A finding is an 
 
 Version `0.1.0a2` adds a local `investigate` command for locating candidate source regions against a question. It reports bounded coverage and unresolved facets, not confirmed answers or defects. See [investigation guide](docs/INVESTIGATE.md) and [community parity policy](docs/PARITY.md). This feature is not included in `0.1.0a1`. Available in the signed `0.1.0a2` alpha.
 
-The unreleased source (prepared as `0.1.0a3`, not published) adds `explore`, a bounded model-free explorer with run-scoped working memory that follows declared values to their consumers and calls to their definitions, contrast and concept aware facets, and `scan --analyzers auto`. Reports hold paths, line ranges and hashes, never source excerpts, and never claim an answer.
+Version `0.1.0a3` adds `explore`, a bounded model-free explorer with run-scoped working memory that follows declared values to their consumers and calls to their definitions, contrast and concept aware facets, and `scan --analyzers auto`. Reports hold paths, line ranges and hashes, never source excerpts, and never claim an answer.
 
 ## Install (tested)
 
-The second signed alpha is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a2/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a2). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.
+The latest signed alpha, `0.1.0a3`, is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a3/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a3); the previous signed alpha `0.1.0a2` remains available. The `0.1.0a2` release workflow [passed 53 tests per installed distribution](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778); the `0.1.0a3` release run is [47905409845](https://github.com/mrvltechnologies/berea-core/actions/runs/47905409845). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install berea-community==0.1.0a2
+.venv/bin/pip install berea-community==0.1.0a3
 .venv/bin/berea-community --version
 ```
 
