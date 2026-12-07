@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .investigate import investigate
 from .sarif import SarifError, import_sarif_report
 from .sarif_writer import to_sarif
 from .scan import CONFIDENCE_ORDER, ScanError, analyzer_catalogue, findings_at_or_above, run_scan
@@ -89,6 +90,13 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument("--sarif-out", metavar="FILE", help="write findings as SARIF 2.1.0 to FILE")
     scan.add_argument("--fail-on", choices=("none", *CONFIDENCE_ORDER), default="none", help="exit 1 when a finding has at least this confidence (default none)")
 
+    investigation = sub.add_parser("investigate", help="locate candidate evidence for a question locally")
+    investigation.add_argument("path", help="directory to investigate")
+    investigation.add_argument("--question", required=True, help="investigative question; separate facets with semicolons")
+    investigation.add_argument("--commit", help="investigate this local Git commit")
+    investigation.add_argument("--max-regions", type=int, default=6, help="maximum distinct candidate regions (1–20)")
+    investigation.add_argument("--json-out", metavar="FILE", help="write report to FILE instead of stdout")
+
     sub.add_parser("analyzers", help="list analyzers and whether they can run here")
 
     importer = sub.add_parser("import-sarif", help="normalise a SARIF report produced by another tool")
@@ -105,6 +113,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        if args.command == "investigate":
+            _write_json(investigate(args.path, args.question, commit=args.commit, max_regions=args.max_regions), args.json_out)
+            return 0
         if args.command == "analyzers":
             _write_json({"analyzers": analyzer_catalogue()}, None)
             return 0
