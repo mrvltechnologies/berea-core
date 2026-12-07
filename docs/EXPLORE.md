@@ -1,4 +1,4 @@
-# Bounded exploration (unreleased, prepared as 0.1.0a3)
+# Bounded exploration (0.1.0a3 alpha)
 
 ```
 berea-community explore PATH --question "what is the free limit; is it enforced when opening a tool" [--max-actions 6] [--commit SHA]
