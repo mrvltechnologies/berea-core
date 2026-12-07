@@ -1,6 +1,6 @@
-# Question-driven evidence discovery (development preview)
+# Question-driven evidence discovery (0.1.0a2 alpha)
 
-From a checkout containing the feature:
+From a checkout containing the feature, or the 0.1.0a2 package once published:
 
 ```sh
 berea-community investigate path/to/repo --question "Where is the quota enforced?; What is the quota limit?" --max-regions 6 --json-out investigation.json

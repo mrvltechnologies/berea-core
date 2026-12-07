@@ -45,6 +45,6 @@ See [release verification instructions](RELEASING.md). Signatures and attestatio
 
 ## Assurance status
 
-This is a pre-release alpha (0.1.0a1). Source, the signed alpha release and the official PyPI package are public. The initial documented tested environment is macOS 26 x86_64 with Python 3.13; the first Ubuntu/Python 3.13 CI run is recorded above. Other environments require separate verification. AI assisted development; the default engine is deterministic, not an LLM. No independent human audit or security certification is claimed. We will distinguish proposed, reported and independently reproduced evidence. No guarantee of vulnerability detection or safe execution on arbitrary hostile inputs.
+This is a pre-release alpha. The first published version is 0.1.0a1; 0.1.0a2 adds deterministic question-driven evidence discovery. Check the release page for publication status. Source, the signed alpha release and the official PyPI package are public. The initial documented tested environment is macOS 26 x86_64 with Python 3.13; the first Ubuntu/Python 3.13 CI run is recorded above. Other environments require separate verification. AI assisted development; the default engine is deterministic, not an LLM. No independent human audit or security certification is claimed. We will distinguish proposed, reported and independently reproduced evidence. No guarantee of vulnerability detection or safe execution on arbitrary hostile inputs.
 
 See [known limitations](../README.md#limitations), [contribution guide](../CONTRIBUTING.md) and [license](../LICENSE).

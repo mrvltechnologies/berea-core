@@ -15,7 +15,7 @@ A private development handoff should include the public disposition, patch/issue
 
 | Capability | Community status | Next action |
 |---|---|---|
-| Repository orientation | Existing scan inventory; bounded investigation inventory added in proposed update | Reconcile with reviewed private orientation |
+| Repository orientation | Existing scan inventory; bounded investigation inventory added in 0.1.0a2 source | Reconcile with reviewed private orientation |
 | Evidence prioritisation | Initial question-dependent lexical candidate discovery | Compare exact private implementation when available |
 | Run-scoped memory | Candidate-region deduplication only | Review eligible working-memory and navigation extraction |
 | Coverage and abstention | Explicit unresolved facets and unvalidated candidates | Align outcome semantics with reviewed private engine |
