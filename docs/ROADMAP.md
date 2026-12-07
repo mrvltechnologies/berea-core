@@ -15,3 +15,5 @@ Next:
 6. Publish the first versioned release only after security, licence and independent reproducibility checks pass.
 
 Future community contributions may extend language and framework coverage. No specific commercial capabilities or release dates are promised here.
+
+Community parity is now a continuous development requirement. See [PARITY.md](PARITY.md) for the capability matrix and [INVESTIGATE.md](INVESTIGATE.md) for the initial question-driven discovery implementation.

@@ -35,6 +35,10 @@ Review the source, run the four synthetic controls and inspect the resulting rep
 
 Every finding carries `security_conclusion: "not-established"`. A finding is an observation to verify, not proof of a vulnerability. No finding means only that these rules did not match.
 
+## Development preview: question-driven evidence discovery
+
+The current development branch adds a local `investigate` command for locating candidate source regions against a question. It reports bounded coverage and unresolved facets, not confirmed answers or defects. See [investigation guide](docs/INVESTIGATE.md) and [community parity policy](docs/PARITY.md). This feature is not included in the published `0.1.0a1` package.
+
 ## Install (tested)
 
 The first signed alpha is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a1/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a1).
