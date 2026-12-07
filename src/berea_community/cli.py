@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .explore import explore
 from .investigate import investigate
 from .sarif import SarifError, import_sarif_report
 from .sarif_writer import to_sarif
@@ -70,7 +71,7 @@ def _exit_for(report: dict[str, Any], fail_on: str) -> int:
 
 
 def _add_scan_flags(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument("--analyzers", help="comma-separated analyzer names to run (default: all enabled)")
+    parser.add_argument("--analyzers", help="comma-separated analyzer names to run, or 'auto' for those whose file types are present (default: all enabled)")
     parser.add_argument("--external-tools", action="store_true", help="also run third-party analyzers found on PATH (not sandboxed; see SECURITY.md)")
     parser.add_argument("--allow-network", action="store_true", help="with --external-tools, also run the dependency audits that contact public advisory databases (this selects analyzers; it does not isolate other tools from the network)")
     parser.add_argument("--tool-timeout", type=int, default=300, metavar="SECONDS", help="maximum run time per third-party tool (default 300)")
@@ -97,6 +98,13 @@ def build_parser() -> argparse.ArgumentParser:
     investigation.add_argument("--max-regions", type=int, default=6, help="maximum distinct candidate regions (1–20)")
     investigation.add_argument("--json-out", metavar="FILE", help="write report to FILE instead of stdout")
 
+    exploration = sub.add_parser("explore", help="bounded model-free exploration with working memory")
+    exploration.add_argument("path", help="directory to explore")
+    exploration.add_argument("--question", required=True, help="question; separate facets with semicolons")
+    exploration.add_argument("--commit", help="explore this local Git commit")
+    exploration.add_argument("--max-actions", type=int, default=6, help="maximum regions read (1–12)")
+    exploration.add_argument("--json-out", metavar="FILE", help="write report to FILE instead of stdout")
+
     sub.add_parser("analyzers", help="list analyzers and whether they can run here")
 
     importer = sub.add_parser("import-sarif", help="normalise a SARIF report produced by another tool")
@@ -115,6 +123,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "investigate":
             _write_json(investigate(args.path, args.question, commit=args.commit, max_regions=args.max_regions), args.json_out)
+            return 0
+        if args.command == "explore":
+            _write_json(explore(args.path, args.question, commit=args.commit, max_actions=args.max_actions), args.json_out)
             return 0
         if args.command == "analyzers":
             _write_json({"analyzers": analyzer_catalogue()}, None)

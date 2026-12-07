@@ -55,13 +55,27 @@ def _terms(text: str) -> set[str]:
             if len(w) >= 2 and w not in STOP}
 
 
+CONTRAST = re.compile(r"\b(?:not just|rather than|instead of|other than|as opposed to)\s+([^,;:?)]*)", re.I)
+CONTRAST_SPLIT = r"\bnot just\b|\brather than\b|\binstead of\b|\bother than\b|\bas opposed to\b"
+HYPHENATED = re.compile(r"\b[A-Za-z]{3,}(?:-[A-Za-z]{3,})+\b")
+
+
 def _facets(question: str) -> list[dict[str, Any]]:
-    clauses = [x.strip() for x in re.split(r"[?;\n]+|\band\s+(?=(?:how|where|what|whether|why|when)\b)", question, flags=re.I) if x.strip()]
+    """Clauses of the question. A clause the question sets up as what it is *not* about ("... not just the paywall") is kept as a
+    down-weighted contrast facet; a hyphenated phrase ("free-limit") names one concept whose parts should be found together."""
+    contrast = [frozenset(_terms(m)) for m in CONTRAST.findall(question)]
+    parts = re.split(r"[?;\n]+|\band\s+(?=(?:how|where|what|whether|why|when)\b)|" + CONTRAST_SPLIT, question, flags=re.I)
+    clauses = [x.strip(" ,") for x in parts if x.strip(" ,")]
     if not clauses or len(clauses) > 8 or any(not _terms(x) for x in clauses):
         raise ScanError("provide 1–8 question clauses with searchable words")
-    return [{"id": i + 1, "question": clause,
-             "need": next((name for name, pattern in NEEDS if pattern.search(clause)), "general"),
-             "terms": _terms(clause)} for i, clause in enumerate(clauses)]
+    facets = []
+    for i, clause in enumerate(clauses):
+        terms = _terms(clause)
+        facets.append({"id": i + 1, "question": clause,
+                       "need": next((name for name, pattern in NEEDS if pattern.search(clause)), "general"),
+                       "terms": terms, "contrast": any(terms <= c for c in contrast),
+                       "concepts": [c for c in (_terms(h.replace("-", " ")) for h in HYPHENATED.findall(clause)) if len(c) >= 2]})
+    return facets
 
 
 def _file_kind(path: Path) -> str | None:
@@ -155,6 +169,9 @@ def _discover(snapshot: Path, facets: list[dict[str, Any]], budget: int) -> dict
                     roles = {_role(kind, line) for line in window if _terms(line) & matched}
                     role = min(roles, key=lambda r: (-PREFER[facet["need"]].get(r, 0), r))
                     score = 3 * len(matched) + len(facet["terms"] & path_terms) + PREFER[facet["need"]].get(role, 0)
+                    score += 4 * sum(1 for c in facet["concepts"] if c <= words)        # the parts of a hyphenated concept found together
+                    if facet["contrast"]:
+                        score = max(1, score // 3)                                       # what the question says it is not about ranks lower
                     item = {"path": rel.as_posix(), "start_line": offset + 1,
                             "end_line": offset + len(window), "file_sha256": digest,
                             "kind": role, "score": score, "matched_term_count": len(matched),

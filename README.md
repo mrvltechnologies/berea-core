@@ -39,6 +39,8 @@ Every finding carries `security_conclusion: "not-established"`. A finding is an 
 
 Version `0.1.0a2` adds a local `investigate` command for locating candidate source regions against a question. It reports bounded coverage and unresolved facets, not confirmed answers or defects. See [investigation guide](docs/INVESTIGATE.md) and [community parity policy](docs/PARITY.md). This feature is not included in `0.1.0a1`. Available in the signed `0.1.0a2` alpha.
 
+The unreleased source (prepared as `0.1.0a3`, not published) adds `explore`, a bounded model-free explorer with run-scoped working memory that follows declared values to their consumers and calls to their definitions, contrast and concept aware facets, and `scan --analyzers auto`. Reports hold paths, line ranges and hashes, never source excerpts, and never claim an answer.
+
 ## Install (tested)
 
 The second signed alpha is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a2/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a2). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.

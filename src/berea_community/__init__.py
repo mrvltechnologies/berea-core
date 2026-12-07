@@ -2,4 +2,4 @@
 # Copyright 2026 MRVL Technologies
 """Berea Core, community edition: local, evidence-first static verification."""
 
-__version__ = "0.1.0a2"
+__version__ = "0.1.0a3"

@@ -15,12 +15,12 @@ A private development handoff should include the public disposition, patch/issue
 
 | Capability | Community status | Next action |
 |---|---|---|
-| Repository orientation | Existing scan inventory; bounded investigation inventory added in 0.1.0a2 source | Reconcile with reviewed private orientation |
-| Evidence prioritisation | Initial question-dependent lexical candidate discovery | Compare exact private implementation when available |
-| Run-scoped memory | Candidate-region deduplication only | Review eligible working-memory and navigation extraction |
-| Coverage and abstention | Explicit unresolved facets and unvalidated candidates | Align outcome semantics with reviewed private engine |
-| Context-aware analyzer selection | Not yet implemented; existing scan defaults unchanged | Review eligibility rules and preserve explicit selection |
-| Semantic navigation | Not yet implemented; lexical candidates are not a call graph | Review bounded language-aware navigation |
+| Repository orientation | Scan inventory; bounded orientation (admitted files, languages, limits) in `investigate` and `explore` | Reconcile further with the private orientation when it changes |
+| Evidence prioritisation | Question-dependent: need (value, enforcement, intent, expected, state) against region profile; contrast clauses and hyphenated concepts in `investigate` and `explore` (0.1.0a3 source) | Compare against private valuation each cycle |
+| Run-scoped memory | `explore`: regions read, symbols declared and used, facet state; no region read twice (0.1.0a3 source) | Port further private memory features only if model-free |
+| Coverage and abstention | Explicit unresolved facets, `declaration-read` states, conclusion always `not-established` | Keep aligned with private outcome semantics |
+| Context-aware analyzer selection | `scan --analyzers auto` runs analyzers whose file types are present; default and explicit selection unchanged (0.1.0a3 source) | Extend as analyzers are added |
+| Semantic navigation | `explore`: called-function to definition, declared-value to consumer, gate-like callers; lexical and heuristic, not a call graph | Review richer language-aware navigation |
 | LLM reasoning, persistent adaptive learning, Foundry | Private-only for now | Reassess only with explicit owner approval |
 
 This matrix records capability scope, not a certification or claim of equivalent performance. Update it alongside eligible changes.
