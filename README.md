@@ -4,7 +4,7 @@
 
 Berea Core is the open-source community edition of the Berea verification engine from MRVL Technologies. It scans a source repository on your own machine with deterministic analyzers and writes an evidence report. The report records what was read, which analyzers ran, which could not run and why, and every observation with its location and confidence.
 
-> **Status: pre-release alpha (`0.1.0a3`).** Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
+> **0.2.0 source candidate.** For the six new workflows, use a reviewed 0.2.0 checkout or verified distribution. Signed alpha packages predate these additions. Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
@@ -15,6 +15,17 @@ Berea Core needs no account, licence key, MRVL service or network connection. It
 Review the source, run the four synthetic controls and inspect the resulting reports before scanning private code. Public test logs are not an independent audit. See the trust page for current assurance status.
 
 ## What it does today
+
+**[Core 0.2.0 guide](docs/COMMUNITY_0_2.md).** The [engineering intent tools](docs/INTENT.md) reconstruct candidate rules, compare decisions with source and test references, and track review needs across local Git revisions. The signed `0.1.0a3` package predates this change.
+
+| Task | Command |
+|---|---|
+| Check prerequisites | `berea-community doctor .` |
+| Review local intent and obligations | `berea-community constitution . --require tests` |
+| Match pinned dependencies offline | `berea-community scan . --advisories ../snapshot.json` |
+| Export a navigable source map | `berea-community map . --html-out ../map.html --json-out ../map.json` |
+| Check a scan or [adapter](plugins/README.md) result | `berea-community verify-evidence ../scan.json` |
+| Gate a change locally or in [GitHub Actions](examples/pull-request.yml) | `berea-community diff . --since HEAD~1 --commit HEAD` |
 
 - **Built-in analyzers** (pure Python, always run):
 
@@ -41,7 +52,17 @@ Version `0.1.0a2` adds a local `investigate` command for locating candidate sour
 
 Version `0.1.0a3` adds `explore`, a bounded model-free explorer with run-scoped working memory that follows declared values to their consumers and calls to their definitions, contrast and concept aware facets, and `scan --analyzers auto`. Reports hold paths, line ranges and hashes, never source excerpts, and never claim an answer.
 
-## Install (tested)
+## Install Core 0.2.0 from the reviewed source
+
+From the checkout root, use a virtual environment outside the tree.
+
+```sh
+python3 -m venv ../core-env
+../core-env/bin/python -m pip install .
+../core-env/bin/berea-community --version
+```
+
+### Previous signed alpha
 
 The latest signed alpha, `0.1.0a3`, is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a3/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a3); the previous signed alpha `0.1.0a2` remains available. The `0.1.0a2` release workflow [passed 53 tests per installed distribution](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778); the `0.1.0a3` release run is [47905409845](https://github.com/mrvltechnologies/berea-core/actions/runs/47905409845). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.
 
@@ -94,7 +115,7 @@ Exit codes:
 | `0` | Completed |
 | `1` | A finding is at or above `--fail-on`, or a scenario check failed |
 | `2` | Invalid input, or the scan could not be performed |
-| `3` | A selected analyzer failed while running. Its result is missing, not clean. |
+| `3` | A scan analyzer failed, or a diff lacks sufficient coverage. |
 
 ## How the scan is bounded
 
@@ -108,7 +129,7 @@ Exit codes:
 - Static analysis only. No repository code is built or run, so runtime behaviour is not observed.
 - Built-in analyzers are based on patterns and models, with no whole-program control or data flow. Each one records its own limitations in the report.
 - No built-in analyzer covers Python, TypeScript or JavaScript application logic. Use the optional third-party tools for those.
-- Plugins are not loaded, and the extension interface is not versioned yet. See [plugins/](plugins/).
+- The [adapter SDK v1](plugins/README.md) accepts data from caller-owned adapters. Core never auto-loads repository plugins.
 - Results are not a certification, an audit, or an assurance that software is secure.
 
 ## Repository layout
@@ -124,3 +145,7 @@ Exit codes:
 ## Contributing, security and licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Berea Core is licensed under the [Apache License 2.0](LICENSE); see also [NOTICE](NOTICE). Optional commercial Berea services are separate from this repository, and none is required to use it.
+
+## Engineering constitution
+
+Read the [twelve public obligations](docs/CONSTITUTION.md). Run `berea-community constitution .` for a local evidence review. No account or network is needed.

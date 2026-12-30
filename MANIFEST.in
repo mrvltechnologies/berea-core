@@ -1,2 +1,6 @@
 include tests/conftest.py
 graft scenarios
+include docs/CONSTITUTION.md
+include docs/INTENT.md docs/COMMUNITY_0_2.md
+include examples/adapter.py plugins/README.md
+include tools/action_compare.py action.yml examples/pull-request.yml

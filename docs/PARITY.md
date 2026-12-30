@@ -11,10 +11,15 @@ For every private change, assess the public impact in the same development cycle
 
 A private development handoff should include the public disposition, patch/issue reference, verification status and release status. A community PR should state what is shared or adapted and what remains absent. A missing source revision is a blocker to claiming implementation parity, not a reason to silently mark it complete.
 
+## 0.2.0 source disposition
+
+The [Community guide](COMMUNITY_0_2.md) covers local coverage states, data-only adapters, offline advisory inputs, static source relationships, intent checks and Git comparisons. These are public implementations. Private orchestration, retained memory, model selection, privileged workers, runtime evidence, learning corpora and evaluation results stay outside this package. A package inventory check rejects unexpected modules. No change in this checkout establishes hosted release status.
+
 ## Current capability matrix
 
 | Capability | Community status | Next action |
 |---|---|---|
+| Engineering intent | 0.2.0 source [v1 contract and checker](INTENT.md), local clarification, revision history, decision dependencies and CI status | Review portability and evidence compatibility before signing a release. Service authentication, private memory, adaptive routing and owner signatures remain separate. |
 | Repository orientation | Scan inventory; bounded orientation (admitted files, languages, limits) in `investigate` and `explore` | Reconcile further with the private orientation when it changes |
 | Evidence prioritisation | Question-dependent: need (value, enforcement, intent, expected, state) against region profile; contrast clauses and hyphenated concepts in `investigate` and `explore` (0.1.0a3 source) | Compare against private valuation each cycle |
 | Run-scoped memory | `explore`: regions read, symbols declared and used, facet state; no region read twice (0.1.0a3 source) | Port further private memory features only if model-free |

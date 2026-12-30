@@ -1,0 +1,30 @@
+name: Berea Core regression check
+description: Compare two commits with built-in Community analyzers and optionally check declared intent
+inputs:
+  base:
+    description: Full base commit SHA available in the checked-out repository
+    required: true
+  head:
+    description: Full head commit SHA available locally
+    required: true
+  fail-on:
+    description: Minimum confidence (weak, moderate or strong)
+    default: moderate
+  require-intent:
+    description: Require the engineering intent and constitution checks
+    default: 'false'
+outputs:
+  report:
+    description: Local path to the JSON evidence on this runner
+    value: ${{ steps.compare.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - id: compare
+      shell: bash
+      env:
+        BEREA_BASE: ${{ inputs.base }}
+        BEREA_HEAD: ${{ inputs.head }}
+        BEREA_LEVEL: ${{ inputs.fail-on }}
+        BEREA_INTENT: ${{ inputs.require-intent }}
+      run: python3 -I -S "$GITHUB_ACTION_PATH/tools/action_compare.py"

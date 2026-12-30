@@ -1,12 +1,14 @@
-# plugins
+# Community adapter SDK v1
 
-Berea Core `0.1.0a1` does not load plugins. Every analyzer is part of the package and is listed in `ANALYZERS` in `src/berea_community/scan.py`.
+Use `berea_community.sdk` from your own trusted process. Call `normalize_finding` with a relative path, rule ID, kind, title, subject, optional positive line number, confidence (weak, moderate or strong), engine and JSON evidence dictionary. `adapter_result(name, inputs=..., findings=..., limitations=..., partial=False)` checks record shape, identity and duplicate finding IDs. Report the actual number of examined units, including zero. Never claim clean coverage for failed or skipped work. The CLI does not load project plugins or grant executable permissions.
 
-The current, unversioned analyzer contract:
+Run the [reference adapter](../examples/adapter.py) against synthetic names after installation.
 
-- An analyzer is a function that takes the snapshot directory and returns a dictionary with `findings` (built with `berea_community.findings.normalize_finding`), `summary`, `limitations` and `security_conclusion: "not-established"`.
-- If it cannot run, for example because its inputs or tool are absent, it raises `AnalyzerUnavailable`. It must never return an empty result in that case.
-- If it ran but its output cannot be trusted, it raises `AnalyzerOutputError`. The CLI reports this as an error and exits with code 3.
-- A built-in analyzer must not execute code from the scanned repository or open network connections. Third-party tool adapters are not sandboxed, and their network behaviour is the tool's own; mark an adapter `network` when contacting a service is its purpose.
+```sh
+python examples/adapter.py > ../result.json
+berea-community verify-evidence ../result.json
+```
 
-To propose a new analyzer, open an issue first (see [CONTRIBUTING.md](../CONTRIBUTING.md)). A plugin-loading interface will only be added together with a permission model for it.
+The adapter emits `berea-community.adapter.v1`. The command also accepts 0.2.0 scan reports with the additive `berea-community.evidence.v1` envelope on `berea-community.scan-report.v1`. Prior alpha reports lack that envelope. Use `sdk.verify(value, expected=None)` or `verify-evidence FILE --sha256 DIGEST` with a digest delivered independently. For scans the digest covers the report without its evidence envelope. For adapters it covers the entire result. Canonical encoding uses Python JSON with sorted keys, ASCII escaping, no whitespace and no non-finite values. The CLI reads at most 32 MiB and rejects duplicate keys.
+
+The verifier checks structure, finding IDs, counts, coverage and consistency. A writer can recompute an embedded digest. A successful verification grants no producer identity, completeness guarantee, runtime authority or release approval. Keep evidence free of credentials, sensitive excerpts and unneeded identifiers. Test positive, quiet, malformed, empty and partial examples before contributing.
