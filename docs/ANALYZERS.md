@@ -1,5 +1,7 @@
 # Analyzer reference
 
+For 0.2.0, `doctor` reports applicable file shapes and missing prerequisites. Scan coverage distinguishes measured inputs, empty runs and partial results. The optional `offline-osv` analyzer accepts a local OSV JSON snapshot. See [coverage and advisory limits](COMMUNITY_0_2.md).
+
 Every finding carries a `confidence` (`weak`, `moderate` or `strong`) and `security_conclusion: "not-established"`. The confidence says how directly the pattern indicates the defect class. It is not a severity score. Every analyzer also lists its own limitations in the scan report.
 
 ## Built-in analyzers

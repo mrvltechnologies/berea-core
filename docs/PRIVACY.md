@@ -6,6 +6,9 @@ This describes the public CLI, not the MRVL website, GitHub, optional third-part
 |---|---|
 | Installation | Git clone and Python build/test dependencies may require network access. Inspect the source before installing. |
 | Input | Selected directory; local files and metadata. The inventory records environment variable names, routes and tables. Source files may contain secrets, so use an appropriately scoped checkout. |
+| Source map and advisory snapshots | HTML and JSON remain local. Reports may disclose names, labels, relationships, versions and file paths. No remote assets or snapshot downloads. |
+| Regression action | Two local commits. No upload by the action. Keep runner reports and workflow logs private. |
+| Engineering intent | Explicit history comparisons use local Git snapshots. Reports and optional newly created drafts can expose names of files, decision IDs, numeric limits, digests and derived questions. Local answers contain the chosen disposition and evidence reference. Keep them private. |
 | Snapshot | Temporary local copy of regular files; file and aggregate limits apply. Symlinks and special files are skipped, as is .git metadata. Hard links are ordinary files. Avoid scanning live-mutating or sensitive trees. |
 | Default analysis | Built-in Python analyzers read the snapshot. No account, telemetry, external service or LLM required by Core. Default working-tree mode starts no other program. |
 | Question-driven investigation (development preview) | Local snapshot and bounded lexical discovery; output includes question text, candidate paths, line ranges and file digests, not source excerpts. Name exclusions are not secret detection. No model or external tool. |
