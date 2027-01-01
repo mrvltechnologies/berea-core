@@ -4,19 +4,19 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: Type v0.2.0 to publish the reviewed main commit
+        description: Type v0.2.1 to publish the reviewed main commit
         required: true
         type: string
 permissions: {}
 concurrency:
-  group: berea-community-0.2.0-release
+  group: berea-community-0.2.1-release
   cancel-in-progress: false
 env:
-  TAG: v0.2.0
-  VERSION: 0.2.0
+  TAG: v0.2.1
+  VERSION: 0.2.1
 jobs:
   build:
-    if: inputs.confirm == 'v0.2.0' && github.repository == 'mrvltechnologies/berea-core' && github.ref == 'refs/heads/main'
+    if: inputs.confirm == 'v0.2.1' && github.repository == 'mrvltechnologies/berea-core' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -52,16 +52,16 @@ jobs:
           from pathlib import Path, PurePosixPath
           import tarfile, zipfile
           files = sorted(Path("dist").iterdir())
-          assert [p.name for p in files] == ["berea_community-0.2.0-py3-none-any.whl", "berea_community-0.2.0.tar.gz"], files
+          assert [p.name for p in files] == ["berea_community-0.2.1-py3-none-any.whl", "berea_community-0.2.1.tar.gz"], files
           with zipfile.ZipFile(files[0]) as z:
               for name in z.namelist():
                   parts = PurePosixPath(name).parts
-                  assert parts[0] in {"berea_community", "berea_community-0.2.0.dist-info"}, name
+                  assert parts[0] in {"berea_community", "berea_community-0.2.1.dist-info"}, name
                   assert ".." not in parts and not name.startswith("/"), name
           with tarfile.open(files[1]) as t:
               for member in t.getmembers():
                   parts = PurePosixPath(member.name).parts
-                  assert parts[0] == "berea_community-0.2.0", member.name
+                  assert parts[0] == "berea_community-0.2.1", member.name
                   assert ".." not in parts and not member.name.startswith("/"), member.name
                   assert member.isfile() or member.isdir(), member.name
                   if len(parts) > 1:
@@ -162,7 +162,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: pypi
-      url: https://pypi.org/project/berea-community/0.2.0/
+      url: https://pypi.org/project/berea-community/0.2.1/
     permissions:
       contents: read
       id-token: write
@@ -195,13 +195,13 @@ jobs:
           root = pathlib.Path("release-assets/dist")
           for attempt in range(10):
               try:
-                  with urllib.request.urlopen("https://pypi.org/pypi/berea-community/0.2.0/json", timeout=10) as response:
+                  with urllib.request.urlopen("https://pypi.org/pypi/berea-community/0.2.1/json", timeout=10) as response:
                       data = json.load(response)
                   urls = {r["filename"]: r for r in data["urls"]}
                   assert set(urls) == {p.name for p in root.iterdir()}
                   for p in root.iterdir():
                       assert hashlib.sha256(p.read_bytes()).hexdigest() == urls[p.name]["digests"]["sha256"]
-                      with urllib.request.urlopen(f"https://pypi.org/integrity/berea-community/0.2.0/{p.name}/provenance", timeout=10) as response:
+                      with urllib.request.urlopen(f"https://pypi.org/integrity/berea-community/0.2.1/{p.name}/provenance", timeout=10) as response:
                           provenance = json.load(response)
                       assert provenance.get("attestation_bundles"), p.name
                   print("PyPI wheel and sdist digests match; both provenance records are available.")
@@ -218,14 +218,14 @@ jobs:
           set -euo pipefail
           (cd release-assets/dist && sha256sum -c ../SHA256SUMS)
           cat > "$RUNNER_TEMP/notes.md" <<EOF
-          **Evidence over assumptions.** Apache-2.0. Adds static intent and constitutional review, coverage, offline advisory matching, a source map, evidence SDK and regression checks.
+          **Review engineering intent locally.** The HTML map and JSON export now group declared actors, implementation files, test references and direct dependencies by decision. Missing references help reviewers identify gaps in documentation.
 
-          Install: pip install berea-community==0.2.0
+          Install with pip install berea-community==0.2.1
 
-          Source: $GITHUB_SHA. The wheel and source distribution passed the test suite; all four synthetic scenario contracts passed with the installed wheel. The same files were published via PyPI Trusted Publishing with signed attestations. The Git tag is Sigstore-signed by the MRVL release workflow, not a personal signing key.
+          Built from $GITHUB_SHA. The wheel and source distribution passed the test suite. All four synthetic scenario contracts passed with the installed wheel. The same files were published via PyPI Trusted Publishing with signed attestations. The MRVL release workflow signed the Git tag with Sigstore.
 
-          [PyPI distribution](https://pypi.org/project/berea-community/0.2.0/) · [Verification instructions](https://github.com/mrvltechnologies/berea-core/blob/$GITHUB_SHA/docs/RELEASING.md) · [Trust Centre](https://mrvltechnologies.com/apps/berea/trust/)
+          [PyPI distribution](https://pypi.org/project/berea-community/0.2.1/) · [Verification instructions](https://github.com/mrvltechnologies/berea-core/blob/$GITHUB_SHA/docs/RELEASING.md) · [Trust Centre](https://mrvltechnologies.com/apps/berea/trust/)
 
-          Scope: static analysis only; optional external tools are not sandboxed; findings are observations, not security certification.
+          These are static references. They do not prove runtime behaviour, test coverage or security. Optional external tools run without a sandbox.
           EOF
-          gh release create "$TAG" release-assets/dist/* release-assets/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --title "Berea Core 0.2.0" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" release-assets/dist/* release-assets/SHA256SUMS --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title "Berea Core 0.2.1" --notes-file "$RUNNER_TEMP/notes.md"

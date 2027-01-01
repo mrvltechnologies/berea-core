@@ -10,7 +10,7 @@ from hashlib import sha256
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "berea_community-0.2.0"
+NAME = "berea_community-0.2.1"
 MODULES = set(
     """
 __init__.py
@@ -86,7 +86,7 @@ def require(condition, name):
 
 
 # Pin the reviewed public source set separately from mutable archive metadata.
-RELEASE_INPUTS = "4afc850a20e294f6e3e781d93492fb3ddf136d63568bbd669da08693c6b0145a"
+RELEASE_INPUTS = "3c337d92f05a8f51f840632de2bfb95fc935876abb19c9be8bf1543abe4b3602"
 
 
 def inspect(folder, *, release=False):

@@ -4,7 +4,7 @@
 
 Berea Core is the open-source community edition of the Berea verification engine from MRVL Technologies. It scans a source repository on your own machine with deterministic analyzers and writes an evidence report. The report records what was read, which analyzers ran, which could not run and why, and every observation with its location and confidence.
 
-> **0.2.0 source candidate.** For the six new workflows, use a reviewed 0.2.0 checkout or verified distribution. Signed alpha packages predate these additions. Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) and [release verification guide](docs/RELEASING.md) for published artifacts and provenance. Interfaces, rule identifiers and the report format may change.
+> **New in 0.2.1** — Review each engineering decision alongside its declared actors, implementation, tests and direct dependencies. The [map guide](docs/COMMUNITY_0_2.md) explains how to interpret missing references. Check [release artifacts](https://github.com/mrvltechnologies/berea-core/releases) and [provenance](docs/RELEASING.md) before installing.
 
 Berea Core needs no account, licence key, MRVL service or network connection. It does not build, install or execute code from the repository it scans. A default scan starts no other program at all.
 
@@ -16,7 +16,7 @@ Review the source, run the four synthetic controls and inspect the resulting rep
 
 ## What it does today
 
-**[Core 0.2.0 guide](docs/COMMUNITY_0_2.md).** The [engineering intent tools](docs/INTENT.md) reconstruct candidate rules, compare decisions with source and test references, and track review needs across local Git revisions. The signed `0.1.0a3` package predates this change.
+**[Core 0.2 guide](docs/COMMUNITY_0_2.md).** The [engineering intent tools](docs/INTENT.md) reconstruct candidate rules, compare decisions with source and test references, and track review needs across local Git revisions. The signed `0.1.0a3` package predates this change.
 
 | Task | Command |
 |---|---|
@@ -52,27 +52,17 @@ Version `0.1.0a2` adds a local `investigate` command for locating candidate sour
 
 Version `0.1.0a3` adds `explore`, a bounded model-free explorer with run-scoped working memory that follows declared values to their consumers and calls to their definitions, contrast and concept aware facets, and `scan --analyzers auto`. Reports hold paths, line ranges and hashes, never source excerpts, and never claim an answer.
 
-## Install Core 0.2.0 from the reviewed source
+## Install Berea Core 0.2.1
 
-From the checkout root, use a virtual environment outside the tree.
-
-```sh
-python3 -m venv ../core-env
-../core-env/bin/python -m pip install .
-../core-env/bin/berea-community --version
-```
-
-### Previous signed alpha
-
-The latest signed alpha, `0.1.0a3`, is available on [PyPI](https://pypi.org/project/berea-community/0.1.0a3/) and [GitHub Releases](https://github.com/mrvltechnologies/berea-core/releases/tag/v0.1.0a3); the previous signed alpha `0.1.0a2` remains available. The `0.1.0a2` release workflow [passed 53 tests per installed distribution](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778); the `0.1.0a3` release run is [47905409845](https://github.com/mrvltechnologies/berea-core/actions/runs/47905409845). The [release workflow](https://github.com/mrvltechnologies/berea-core/actions/runs/47897957778) passed 53 tests on each installed distribution and all four synthetic controls with the wheel.
+Use the [PyPI distribution](https://pypi.org/project/berea-community/0.2.1/) and check its [signed tag, digests and attestations](docs/RELEASING.md).
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install berea-community==0.1.0a3
+.venv/bin/python -m pip install berea-community==0.2.1
 .venv/bin/berea-community --version
 ```
 
-Inspect the [signed tag, digests and attestations](docs/RELEASING.md). To inspect the source or run the synthetic scenarios, use the checkout installation below.
+### Install from a reviewed source checkout
 
 Tested on macOS 26 (x86_64) with CPython 3.13 and Git 2.50. The package requires Python 3.11 or newer and has no runtime dependencies. The first [Ubuntu/Python 3.13 public CI run](https://github.com/mrvltechnologies/berea-core/actions/runs/47451633770) passed 45 tests and all four synthetic scenario contracts. Broader platform support and other Python versions remain unverified.
 
@@ -150,6 +140,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Berea Cor
 
 Read the [twelve public obligations](docs/CONSTITUTION.md). Run `berea-community constitution .` for a local evidence review. No account or network is needed.
 
-### Try the unreleased intent review locally
+## Review engineering intent locally
 
 Run `berea-community map . --html-out ../map.html --json-out ../map.json` on a checkout with [engineering intent](docs/INTENT.md). Add a line like `- Driver -> EI-001` to `docs/ACTORS.md` to link a named role to an existing decision. Review the linked implementation and tests in the HTML, or inspect `intent_flows[].missing_references` in JSON. A link only means that a reference exists. Contributions with small synthetic examples of missing or incorrect links are welcome.

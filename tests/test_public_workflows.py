@@ -315,3 +315,26 @@ def test_map_groups_only_declared_references(tmp_path, no_network):
     assert labels[flow["decision"]] == "EI-001"
     assert "Review declared intent" in render(graph)
     assert graph["behaviour"] == "UNVERIFIED"
+
+
+def test_map_lists_direct_dependencies_without_inheriting_links(tmp_path, no_network):
+    from test_intent import INTENT
+
+    from berea_community.intent_contract import DOCUMENT
+
+    fixture(tmp_path)
+    write(
+        tmp_path,
+        DOCUMENT,
+        INTENT + "\n## EI-002 Groups\n- Depends on — EI-001\n"
+        "## EI-003 App\n- Depends on — EI-002\n",
+    )
+    write(tmp_path, "docs/ACTORS.md", "- Driver -> EI-001")
+    graph = build(tmp_path)
+    labels = {node["id"]: node["label"] for node in graph["nodes"]}
+    flows = {labels[item["decision"]]: item for item in graph["intent_flows"]}
+    assert [labels[k] for k in flows["EI-003"]["dependencies"]] == ["EI-002"]
+    assert not flows["EI-001"]["dependencies"]
+    assert flows["EI-002"]["missing_references"] == ["actors", "implementation", "tests"]
+    assert flows["EI-003"]["actors"] == []
+    assert not no_network
