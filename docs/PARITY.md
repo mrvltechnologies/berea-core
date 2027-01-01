@@ -29,3 +29,7 @@ The [Community guide](COMMUNITY_0_2.md) covers local coverage states, data-only 
 | LLM reasoning, persistent adaptive learning, Foundry | Private-only for now | Reassess only with explicit owner approval |
 
 This matrix records capability scope, not a certification or claim of equivalent performance. Update it alongside eligible changes.
+
+### 0.2.1 map review
+
+The offline map groups declared actors, implementation references, test references and direct dependencies by decision. The JSON field `intent_flows` contains existing node IDs. Follow the original edges for source locations. Missing references describe gaps in the admitted declarations only. The HTML links open each corresponding node. No runtime or model dependencies were added. Check the [release page](https://github.com/mrvltechnologies/berea-core/releases) for publication status.

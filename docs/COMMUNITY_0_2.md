@@ -1,4 +1,4 @@
-# Berea Core 0.2.0 operator guide
+# Berea Core 0.2 operator guide
 
 This is a local, static toolkit. Install the reviewed checkout in a virtual environment with `python -m pip install .`. Use Python 3.11 or newer. The CLI requires no runtime packages. Store reports outside the source directory.
 
@@ -25,6 +25,8 @@ berea-community diff . --since HEAD~1 --commit HEAD --require-intent
 ```
 
 The map combines admitted files, supported imports, route handlers, SQL references and decision links. A SwiftUI View declaration or a Next.js page file is a screen candidate. Literal single-argument fetch calls can link to a matching GET route. Declare optional actor links in docs/ACTORS.md as one line per relationship, for example `- Customer -> EI-001`. Files and edges may be ambiguous or missing. Follow the links in the standalone HTML index to inspect both directions. No scripts or remote assets are loaded. The map is disposable and provides no behavioural or permission verdict.
+
+From 0.2.1, the HTML index groups each decision with its actors, implementation files, tests and direct decision dependencies. The JSON array `intent_flows` links these groups to existing nodes by ID. Follow the original edges for source locations. The `missing_references` list flags absent actor, implementation or test links within the admitted inputs. A decision may legitimately have no dependencies. The grouping supplies a reading order and makes no claim about runtime execution or test coverage.
 
 Map snapshots allow 16,000 files, 64 MB in aggregate and 512 KB per file. The admitted text scope is further limited to 400 files, 300 KB each, 6 MB total. The output is capped at 8,192 nodes and 16,384 edges. Exclusions, filtered symbols and unresolved literal links are reported where detected. Keep maps, evidence and snapshots private. Paths, package names, actor labels, routes, questions and digests can all disclose design information.
 
