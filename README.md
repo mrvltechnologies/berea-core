@@ -149,3 +149,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Berea Cor
 ## Engineering constitution
 
 Read the [twelve public obligations](docs/CONSTITUTION.md). Run `berea-community constitution .` for a local evidence review. No account or network is needed.
+
+### Try the unreleased intent review locally
+
+Run `berea-community map . --html-out ../map.html --json-out ../map.json` on a checkout with [engineering intent](docs/INTENT.md). Add a line like `- Driver -> EI-001` to `docs/ACTORS.md` to link a named role to an existing decision. Review the linked implementation and tests in the HTML, or inspect `intent_flows[].missing_references` in JSON. A link only means that a reference exists. Contributions with small synthetic examples of missing or incorrect links are welcome.

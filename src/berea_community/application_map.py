@@ -193,6 +193,7 @@ def project(root, files, source):
             dict(source=a, target=b, relation=k, path=p, line=i or None)
             for a, b, k, p, i in sorted(edges)
         ],
+        intent_flows=intent_flows(nodes, edges),
         isolated=sorted(set(nodes) - connected),
         unresolved_or_filtered=invalid,
         intent_issues=intent["issues"],
@@ -204,6 +205,32 @@ def project(root, files, source):
             "A reference does not establish access, coverage, execution or even reachability.",
         ],
     )
+
+
+def intent_flows(nodes, edges):
+    """One local reading guide per decision. No transitive guesses or path expansion."""
+    groups = {
+        key: defaultdict(set) for key, n in nodes.items() if n["kind"] == "decision"
+    }
+    fields = {
+        "declared_for": "actors",
+        "implementation_reference": "implementation",
+        "test_reference": "tests",
+        "depends_on": "dependencies",
+    }
+    for a, b, relation, _, _ in edges:
+        if relation in fields:
+            decision, ref = (b, a) if relation == "declared_for" else (a, b)
+            if decision in groups:
+                groups[decision][fields[relation]].add(ref)
+    result = []
+    for key, group in sorted(groups.items()):
+        links = {field: sorted(group[field]) for field in fields.values()}
+        missing = [
+            field for field in ("actors", "implementation", "tests") if not links[field]
+        ]
+        result.append(dict(decision=key, **links, missing_references=missing))
+    return result
 
 
 def render(graph):
@@ -221,6 +248,20 @@ article:target{background:#fff3cd}a{color:#075e68}small{color:#526579}h2{font-si
     parts.append(
         f"<p>{graph['source']['commit'] or 'Working tree'} · {len(labels)} nodes · {len(graph['edges'])} links · {graph['omitted_inputs']} omitted inputs · {graph['unresolved_or_filtered']} unresolved or filtered</p>"
     )
+    if graph.get("intent_flows"):
+        parts.append(
+            "<h2>Review declared intent</h2><p>Read each decision alongside its references. "
+            "These groups do not establish execution order or test coverage.</p>"
+        )
+    for flow in graph.get("intent_flows", []):
+        key = flow["decision"]
+        parts.append(f'<article><a href="#{key}">{labels[key]}</a><dl>')
+        for field in ("actors", "implementation", "tests", "dependencies"):
+            refs = ", ".join(
+                f'<a href="#{ref}">{labels[ref]}</a>' for ref in flow[field]
+            )
+            parts.append(f"<dt>{field.title()}</dt><dd>{refs or 'No reference'}</dd>")
+        parts.append("</dl></article>")
     adjacent = defaultdict(list)
     for e in graph["edges"]:
         for direction, target, arrow in (
